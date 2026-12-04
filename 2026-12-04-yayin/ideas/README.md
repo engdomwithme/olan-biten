@@ -1,5 +1,7 @@
 # Kasım 2026 — araştırma notları
 
+Yayında ekrana gelen sayfalar (konu kartları, doğalgaz kartı, Ekşi ve Reddit Wrapped, kronoloji, açılan kaynaklar): [Kasım 2026 yayın sayfaları](https://engdomwithme.github.io/olan-biten/2026-12-04-yayin/sayfalar/)
+
 Notlar olayın tarihine göre sıralı. "Yayında" sütunu, konunun Olan Biten – Kasım 2026 yayınında açıldığı yere gider; ⚪ işaretli notlar yayında açılmadı; arka plan araştırması olarak duruyor.
 
 | Tarih | Not | Yayında |
