@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ekşi ve Reddit Arşiv Röntgeni — Olan Biten, Kasım 2026</title>
+<style>
+:root{
+  --color-bg:#ffffff;--color-fg:#1f1e1d;--color-fg-muted:#6b6862;--color-panel:#f7f6f3;--color-border-line:#e3e0d9;
+  --color-ok:#2e8b57;--color-warn:#d08a1f;
+  --cds-chart-grid:#ebe8e1;--cds-chart-muted:#c9c5bc;--cds-text-secondary:#5f5b55;
+  --cds-surface-popover:#ffffff;--cds-border:#d9d5cc;--cds-shadow-popover:0 4px 14px rgba(0,0,0,.12);
+  --cds-gap-xs:4px;--cds-gap-sm:8px;--cds-gap-md:12px;--cds-gap-lg:18px;--cds-gap-xl:24px;
+  --cds-pad-sm:8px;--cds-pad-md:12px;--cds-pad-lg:16px;--cds-radius:10px;
+  --cds-font-size-title:2rem;--cds-font-size-heading:1.3rem;--cds-font-size-body:1.05rem;--cds-font-size-caption:.86rem;
+  --cds-font-weight-medium:600;
+  --font-anthropic-serif:"Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --font-anthropic-sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root{
+  --color-bg:#1c1b19;--color-fg:#ecebe7;--color-fg-muted:#a8a49c;--color-panel:#262522;--color-border-line:#3a3834;
+  --cds-chart-grid:#33312d;--cds-chart-muted:#5a5750;--cds-text-secondary:#b3afa6;--cds-surface-popover:#2b2a27;--cds-border:#45423d;
+}}
+body{margin:0;background:var(--color-bg);color:var(--color-fg);font:16px/1.5 var(--font-anthropic-sans)}
+.sayfa{padding:32px max(4vw,16px) 48px;max-width:1100px;margin:0 auto}
+.ust{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin-bottom:28px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.ust a,.alt a{color:inherit}
+.alt{margin-top:40px;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);border-top:1px solid var(--color-border-line);padding-top:16px}
+.rr-all{display:flex;flex-direction:column;gap:calc(var(--cds-gap-xl) * 2)}
+.rr.rd{border-top:2px solid var(--color-border-line);padding-top:calc(var(--cds-gap-xl) * 1.5)}
+.rr{display:flex;flex-direction:column;gap:var(--cds-gap-xl);max-width:1100px}
+.rr h1{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);margin:0;text-wrap:balance}
+.rr h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0;text-wrap:balance}
+.rr h3{font-size:var(--cds-font-size-body);font-weight:var(--cds-font-weight-medium);margin:0}
+.rr p{margin:0;max-width:68ch;line-height:1.55}
+.rr .muted{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.rr .lede{font-size:var(--cds-font-size-body);color:var(--color-fg)}
+.rr .num{font-variant-numeric:tabular-nums;font-weight:var(--cds-font-weight-medium)}
+.rr section{display:flex;flex-direction:column;gap:var(--cds-gap-md)}
+.rr .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:var(--cds-gap-md)}
+.rr .tile{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);display:flex;flex-direction:column;gap:var(--cds-gap-xs);min-width:0}
+.rr .tile .big{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);font-variant-numeric:tabular-nums}
+.rr .tile .lab{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.rr .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:var(--cds-gap-lg)}
+.rr .card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);display:flex;flex-direction:column;gap:var(--cds-gap-sm);min-width:0}
+.rr .chart{position:relative;min-height:220px;width:100%}
+.rr .chart svg{display:block;width:100%;overflow:visible}
+.rr .chart text{fill:var(--cds-text-secondary);font-size:var(--cds-font-size-caption);font-family:var(--font-anthropic-sans)}
+.rr .chart .vl{fill:var(--color-fg);font-variant-numeric:tabular-nums}
+.rr .legend{display:flex;gap:var(--cds-gap-md);flex-wrap:wrap;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.rr .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.rr .tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:var(--cds-radius);padding:6px 8px;font-size:var(--cds-font-size-caption);white-space:nowrap;z-index:2}
+.rr .note{border-left:3px solid var(--color-warn);padding:var(--cds-pad-sm) var(--cds-pad-md);background:var(--color-panel);border-radius:var(--cds-radius)}
+.rr .tw{overflow-x:auto}
+.rr table{border-collapse:collapse;width:100%;font-size:var(--cds-font-size-caption)}
+.rr th,.rr td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--color-border-line);vertical-align:top}
+.rr td.n,.rr th.n{text-align:right;font-variant-numeric:tabular-nums}
+.rr details{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-md)}
+.rr summary{cursor:pointer;font-weight:var(--cds-font-weight-medium)}
+.rr details[open] summary{margin-bottom:var(--cds-gap-md)}
+.rr .sortbar{display:flex;gap:var(--cds-gap-sm);align-items:center;flex-wrap:wrap}
+.rr .sbtn{font:inherit;font-size:var(--cds-font-size-caption);padding:4px 10px;border:1px solid var(--color-border-line);border-radius:999px;background:var(--color-bg);color:var(--color-fg);cursor:pointer}
+.rr .sbtn[aria-pressed="true"]{background:var(--color-fg);color:var(--color-bg);border-color:var(--color-fg)}
+.rr .sbtn:focus-visible{outline:2px solid var(--color-fg);outline-offset:2px}
+.rr .tscroll{max-height:520px;overflow-y:auto}
+.rr .tscroll thead th{position:sticky;top:0;background:var(--color-bg)}
+.rr td .bar{display:inline-block;height:6px;border-radius:3px;margin-right:6px;vertical-align:middle;background:var(--cds-chart-muted)}
+.rr td .bar.hi{background:var(--color-ok)}
+.rr .yrow{cursor:pointer}
+.rr .yrow:hover td,.rr .yrow:focus-visible td{background:var(--color-panel)}
+.rr .yrow:focus-visible{outline:2px solid var(--color-fg);outline-offset:-2px}
+.rr .caret{display:inline-block;width:1.1em;color:var(--color-fg-muted)}
+.rr .drow td{background:var(--color-panel);padding:var(--cds-pad-md)}
+.rr ul{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:6px;max-width:72ch;line-height:1.5}
+</style>
+</head>
+<body>
+<div class="sayfa">
+<div class="ust"><span>Olan Biten · Kasım 2026 yayını · Ekşi ve Reddit Wrapped</span><a href="./">← Kasım sayfaları</a></div>
+<div class="rr-all">
+<div class="rr ek">
+  <header id="baslik" style="display:flex;flex-direction:column;gap:var(--cds-gap-sm)">
+    <h1>Ekşi Arşivi Röntgeni</h1>
+    <p class="lede">20 Mart – 29 Kasım 2026 arasında veri gelen <span class="num" data-draw="dolu">—</span> günde Ekşi Sözlük gündeminden <span class="num" data-draw="bg">—</span> başlık satırı toplandı (<span class="num" data-draw="tek">—</span> farklı başlık). Bunların <span class="num" data-draw="giren">—</span> tanesi (%<span class="num" data-draw="girenoran">—</span>) günlük özete girdi. Ekşi, özetlerdeki <span class="num" data-draw="obaslik">—</span> başlığın <span class="num" data-draw="ebaslik">—</span> tanesinde (%<span class="num" data-draw="ebaslikoran">—</span>) kaynak olarak geçti. Gündemin büyük kısmı sohbet ve gündelik başlıklardan oluşuyor. Özete giren başlıklar ise siyaset ve tarihli olay başlıklarında yoğunlaşıyor.</p>
+  </header>
+  <div class="tiles" id="kartlar">
+    <div class="tile"><span class="lab">Toplanan başlık satırı</span><span class="big" data-draw="t1">—</span><span class="lab"><span data-draw="t1b">—</span> dolu gün · 24 gün boş</span></div>
+    <div class="tile"><span class="lab">Özete giren başlık satırı</span><span class="big" data-draw="t2">—</span><span class="lab"><span data-draw="t2b">—</span> farklı başlık</span></div>
+    <div class="tile"><span class="lab">Ekşi'nin geçtiği özet başlığı</span><span class="big" data-draw="t3">—</span><span class="lab">tüm başlıkların %<span data-draw="t3b">—</span>'i</span></div>
+    <div class="tile"><span class="lab">Haber sitesi olmadan girilen başlık</span><span class="big" data-draw="t4">—</span><span class="lab"><span data-draw="t4b">—</span> tanesinde Ekşi tek başına</span></div>
+  </div>
+  <section id="aylar">
+    <h2>Aylara göre: hacim sabit, özete giriş arttı</h2>
+    <p class="muted">Ekşi her gün yaklaşık 50 başlık getirdi. Ekim ve Kasım'da özete giren başlık sayısı belirgin biçimde arttı. Ekşi'nin tek başına taşıdığı başlıklar ise Reddit'tekine benzer şekilde baharda yoğundu, Eylül'den sonra neredeyse hiç olmadı. Eylül ve Ekim'deki boş günler çekim arızasından kaynaklanıyor.</p>
+    <div class="grid2">
+      <div class="card"><h3>Toplanan ve özete giren başlık satırı</h3><div class="legend"><span><i data-draw="lg1a"></i>Toplanan</span><span><i data-draw="lg1b"></i>Özete giren</span></div><div class="chart" data-draw="ch_aylik1"></div></div>
+      <div class="card"><h3>Ekşi'nin geçtiği özet başlıkları</h3><div class="legend"><span><i data-draw="lg2a"></i>Ekşi kaynak sinyalinde</span><span><i data-draw="lg2b"></i>Yanında haber sitesi yok</span></div><div class="chart" data-draw="ch_aylik2"></div></div>
+    </div>
+  </section>
+  <section id="konular">
+    <h2>Ekşi neyi konuşuyor, biz neyi aldık</h2>
+    <p class="muted">Gündemin %61'i gündelik ve sözlük içi başlıklar ama bunlardan yalnızca 11'de 1'i özete girdi. İç siyaset ve yargı başlıkları gündemin yalnızca %6'sı, buna karşılık üçte biri özete girdi. Konu ayrımı başlık metninde anahtar kelime aranarak yapıldı.</p>
+    <div class="grid2">
+      <div class="card"><h3>Konuya göre başlık sayısı ve özete girme oranı</h3><div class="legend"><span><i data-draw="lg3a"></i>Başlık satırı</span><span><i data-draw="lg3b"></i>Özete giren</span></div><div class="chart" data-draw="ch_konu"></div></div>
+      <div class="card"><h3>Başlık biçimine göre özete girme oranı</h3><div class="chart" data-draw="ch_bicim"></div><p class="muted">"19 mart 2026 …" diye tarihle başlayan olay başlıklarının %37'si özete girdi. Soru, anket ve sohbet başlıklarında bu oran %2'nin altında.</p></div>
+    </div>
+    <div class="grid2">
+      <div class="card"><h3>Entry sayısına göre özete girme oranı</h3><div class="chart" data-draw="ch_entry"></div><p class="muted">Entry sayısı arttıkça seçilme oranı da artıyor. 400'ün üzerinde entry alan başlıkların neredeyse yarısı özete girdi.</p></div>
+      <div class="card"><h3>Ekşi'yle aynı özet başlığında anılan kaynaklar</h3><div class="chart" data-draw="ch_birlikte"></div></div>
+    </div>
+  </section>
+  <section id="kalici">
+    <h2>Kalıcı başlıklar: gündemde kalma süresi ve isabet</h2>
+    <p class="muted">Tabloda en az 5 gün gündemde kalan <span class="num" data-draw="kal">—</span> başlık yer alıyor. Gündeme giren başlıkların çoğu (<span class="num" data-draw="tg">—</span> tanesi) tek gün kalıp kayboldu. "Oran" sütunu, başlığın gündemde olduğu günlerin yüzde kaçında özete girdiğini gösteriyor. Bir başlığa tıklayınca gün gün entry sayısı ve özete girdiği günler açılır.</p>
+    <div class="sortbar" role="group" aria-label="Tabloyu sırala"><span class="muted">Sırala:</span><button type="button" class="sbtn" data-sort="gun" aria-pressed="true">Gündemde kalma</button><button type="button" class="sbtn" data-sort="oran" aria-pressed="false">Özete girme oranı</button><button type="button" class="sbtn" data-sort="en_yuksek_entry" aria-pressed="false">En yüksek entry</button><button type="button" id="hepsini-kapat" class="sbtn" style="margin-left:auto">Açıkları kapat</button></div>
+    <div class="tw tscroll">
+      <table><thead><tr><th>Başlık</th><th class="n">Gün</th><th class="n">Özette</th><th class="n">Oran</th><th class="n">En yüksek entry</th></tr></thead><tbody data-draw="tb_kalici"></tbody></table>
+    </div>
+  </section>
+  <section id="en-cok">
+    <h2>Bir günde en çok entry alan 40 başlık</h2>
+    <div class="tw tscroll"><table><thead><tr><th>Tarih</th><th>Başlık</th><th class="n">Entry</th><th>Özete girdi</th></tr></thead><tbody data-draw="tb_encok"></tbody></table></div>
+  </section>
+  <details id="tek-kaynak"><summary>Haber sitesi olmadan özete giren 77 başlığın listesi</summary><div class="tw"><table><thead><tr><th>Tarih</th><th>Özet başlığı</th><th>Ekşi'nin yanında</th></tr></thead><tbody data-draw="tb_tek"></tbody></table></div></details>
+  <details id="yontem"><summary>Nasıl hesaplandı (Ekşi)</summary><ul>
+    <li>Ham veri: günlük Ekşi gündem dosyaları, 252 gün. 228 gün dolu, 24 gün "Veri alınamadı". Aynı gün iki klasörde varsa dolu olan sayıldı.</li>
+    <li>Ekşi gündemi yalnızca başlık adını ve entry sayısını veriyor. Yazar, entry metni ve bağlantı toplanmadı, bu yüzden "kim paylaştı" ve "hangi kaynağı paylaştı" soruları Ekşi için cevaplanamıyor.</li>
+    <li>Haziran–Ekim arası dosyalarda entry sayısı başlığa bitişik yazılmış ("gram altın419"). Başlığı rakamla biten 22 satırda sayı başlıktan ayrılamadı, bu satırlar entry hesaplarına katılmadı.</li>
+    <li>"Özete giren": o günün özetinde "Ekşi (#N …)" ya da "Ekşi 217" gibi sıra veya entry sayısıyla anılan başlık. 1.770 atıfın 1.742'si ham veriyle eşleşti.</li>
+    <li>Konu ve biçim sınıflaması başlık metninde anahtar kelime aranarak yapıldı. Kaba bir ayrımdır.</li>
+    <li>"Haber sitesi olmadan": kaynak sinyalinde Ekşi'nin yanında yalnızca Reddit, Twitter ya da Google Trends olan başlık.</li>
+  </ul></details>
+</div>
+
+<div class="rr rd">
+  <header id="r-baslik" style="display:flex;flex-direction:column;gap:var(--cds-gap-sm)">
+    <h1>Reddit Arşivi Röntgeni</h1>
+    <p class="lede">20 Mart – 16 Kasım 2026 arasında <span class="num" data-draw="r_dolu">—</span> günde <span class="num" data-draw="r_gonderi">—</span> r/Turkey gönderisi toplandı. Bunların <span class="num" data-draw="r_giren">—</span> tanesi (%<span class="num" data-draw="r_girenoran">—</span>) günlük özete girdi. Reddit, özetlerdeki <span class="num" data-draw="r_obaslik">—</span> başlığın <span class="num" data-draw="r_rbaslik">—</span> tanesinde (%<span class="num" data-draw="r_rbaslikoran">—</span>) kaynak olarak geçti. Ama başka hiçbir haber sitesinin vermediği bir başlığı yalnızca Reddit getirdiği gün sayısı zamanla eridi.</p>
+  </header>
+  <div class="tiles" id="r-kartlar">
+    <div class="tile"><span class="lab">Toplanan gönderi</span><span class="big" data-draw="r_t1">—</span><span class="lab"><span data-draw="r_t1b">—</span> dolu gün · 17 gün boş</span></div>
+    <div class="tile"><span class="lab">Özete giren gönderi</span><span class="big" data-draw="r_t2">—</span><span class="lab">her 100 gönderiden <span data-draw="r_t2b">—</span>'si</span></div>
+    <div class="tile"><span class="lab">Reddit'in geçtiği özet başlığı</span><span class="big" data-draw="r_t3">—</span><span class="lab">tüm başlıkların %<span data-draw="r_t3b">—</span>'ı</span></div>
+    <div class="tile"><span class="lab">Haber sitesi olmadan girilen başlık</span><span class="big" data-draw="r_t4">—</span><span class="lab"><span data-draw="r_t4b">—</span> tanesinde Reddit tek başına</span></div>
+  </div>
+  <section id="r-aylar">
+    <h2>Aylara göre: hacim sabit, katkı eridi</h2>
+    <p class="muted">Ham veri her gün yaklaşık 25 gönderi getirdi. Ekim'de özete giren gönderi sayısı en yüksek seviyesine çıktı. Buna karşılık Reddit'in tek başına taşıdığı başlıklar Nisan'dan sonra hızla azaldı, Kasım'da hiç olmadı. Kasım verisi 16'sında kesiliyor.</p>
+    <div class="grid2">
+      <div class="card"><h3>Toplanan ve özete giren gönderi</h3><div class="legend"><span><i data-draw="r_lg1a"></i>Toplanan</span><span><i data-draw="r_lg1b"></i>Özete giren</span></div><div class="chart" data-draw="r_ch_aylik1"></div></div>
+      <div class="card"><h3>Reddit'in geçtiği özet başlıkları</h3><div class="legend"><span><i data-draw="r_lg2a"></i>Reddit kaynak sinyalinde</span><span><i data-draw="r_lg2b"></i>Yanında haber sitesi yok</span></div><div class="chart" data-draw="r_ch_aylik2"></div></div>
+    </div>
+  </section>
+  <section id="r-birlikte">
+    <h2>Reddit'le aynı başlıkta hangi kaynaklar vardı</h2>
+    <p class="muted">Reddit'in geçtiği 693 başlığın "Kaynak sinyali" satırında yan yana anılan kaynaklar. Bu liste bizim gündem RSS listemizi yansıtır, yani Reddit kullanıcılarının paylaştığı siteleri değil, aynı haberi bizim takip ettiğimiz hangi yayınların verdiğini gösterir.</p>
+    <div class="grid2">
+      <div class="card"><h3>Yayın türüne göre (başlık sayısı)</h3><div class="chart" data-draw="r_ch_tur"></div></div>
+      <div class="card"><h3>En sık birlikte anılan 22 kaynak</h3><div class="chart" data-draw="r_ch_birlikte"></div></div>
+    </div>
+  </section>
+  <section id="r-paylasilan">
+    <h2>Gönderiler kendileri neyi kaynak gösteriyordu</h2>
+    <div class="note"><p>Toplayıcı her gönderinin yalnızca başlığını, Reddit bağlantısını ve yazarını kaydetti. Gönderinin işaret ettiği dış site ham veriye hiç yazılmadı. Bu yüzden paylaşılan yayınların dağılımı yalnızca başlığında kaynak adı geçen <span class="num" data-draw="r_kadi">—</span> gönderiden (%<span class="num" data-draw="r_kadioran">—</span>) çıkarılabiliyor. Aşağıdaki grafikler bu küçük örneklemi gösteriyor.</p></div>
+    <div class="grid2">
+      <div class="card"><h3>Başlıkta adı geçen yayın ve kurum</h3><div class="legend"><span><i data-draw="r_lg3a"></i>Gönderi</span><span><i data-draw="r_lg3b"></i>Özete giren</span></div><div class="chart" data-draw="r_ch_kaynak"></div></div>
+      <div class="card"><h3>Başlıkta adı geçen sosyal platform</h3><div class="legend"><span><i data-draw="r_lg4a"></i>Gönderi</span><span><i data-draw="r_lg4b"></i>Özete giren</span></div><div class="chart" data-draw="r_ch_platform"></div><p class="muted">X/Twitter'dan söz eden 26 gönderinin yarısı özete girdi. Başlığında kaynak adı olan gönderiler genelde daha sık seçildi: Halk TV'yi anan 18 gönderiden 14'ü özete girdi.</p></div>
+    </div>
+  </section>
+  <section id="r-secilen">
+    <h2>Ne tür gönderi özete girdi</h2>
+    <div class="grid2">
+      <div class="card"><h3>Başlık biçimine göre özete girme oranı</h3><div class="chart" data-draw="r_ch_icerik"></div><p class="muted">Biçim, başlıktan kaba kuralla çıkarıldı: soru işaretiyle biten, birinci tekil şahıs ya da tavsiye isteyen, 60 karakterden uzun ve kısa başlıklar.</p></div>
+      <div class="card"><h3>Günlük sıralamadaki yere göre özete girme oranı</h3><div class="chart" data-draw="r_ch_sira"></div><p class="muted">Günün ilk 5 gönderisi, son 5'inin iki katından fazla seçildi.</p></div>
+    </div>
+  </section>
+  <details id="r-tek-kaynak"><summary>Haber sitesi olmadan özete giren 100 başlığın listesi</summary><div class="tw"><table><thead><tr><th>Tarih</th><th>Özet başlığı</th><th>Reddit'in yanında</th></tr></thead><tbody data-draw="r_tb_tek"></tbody></table></div></details>
+  <details id="r-yontem"><summary>Nasıl hesaplandı (Reddit)</summary><ul>
+    <li>Ham veri: günlük r/Turkey dosyaları, 250 gün. 1 Eylül iki hafta klasöründe birden olduğu için bir kez sayıldı.</li>
+    <li>"Özete giren": o günün özetinde "Reddit #N" biçiminde anılan gönderi. 1.456 atıfın 1.449'u ham veriyle eşleşti.</li>
+    <li>Mart'ta eşleşme sıfır: atıf yapılan 20–23 Mart günlerinin ham dosyası sonradan boş kalmış.</li>
+    <li>Boş günler: 20–23 Mart ve 17–29 Kasım. 17 Kasım'dan beri Reddit RSS adresi 404 veriyor.</li>
+    <li>"Haber sitesi olmadan": kaynak sinyalinde Reddit'in yanında yalnızca Ekşi, Twitter ya da Google Trends olan başlık.</li>
+    <li>Yayın türleri elle gruplandı. Yayınların ideolojik konumu sınıflandırılmadı.</li>
+    <li>Tek tek hesaplara ait paylaşım istatistikleri bu sayfada yer almıyor.</li>
+  </ul></details>
+</div>
+</div>
+<div class="alt">Veri: Olan Biten'in günlük Ekşi Sözlük ve r/Turkey kayıtları ile günlük özetleri (30.11.2026 itibarıyla). Ham dosyalar bu reponun haftalık klasörlerinde.</div>
+</div>
+<script src="d3.min.js"></script>
+<script src="veri.js"></script>
+<script src="calisma.js"></script>
+<script src="eksi.js"></script>
+<script src="reddit.js"></script>
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Doğalgazda kademe: hepsi ya da hiç — Olan Biten, Kasım 2026</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1524;--panel:#12203a;--ink:#f3f6fb;--mute:#a9b6cc;--blue:#4fb3ff;--orange:#ff8a3d;--line:#24365a;--sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--head:"Inter Tight",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 var(--sans);margin:0;overflow-x:clip}
+.band{padding-block:clamp(24px,3.5vw,48px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.ust{font-size:14px;color:var(--mute);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.ust a{color:inherit}
+h1{font:800 clamp(34px,5vw,56px)/1.05 var(--head);letter-spacing:-.02em;margin:0 0 10px}
+.lede{font-size:clamp(18px,2vw,22px);color:var(--mute);margin:0 0 24px;max-width:60ch}
+.lede b{color:var(--ink)}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:12px;margin-bottom:20px}
+.num{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.num .v{font:800 clamp(30px,4vw,44px)/1.05 var(--head);white-space:nowrap}
+.num .l{color:var(--mute);font-size:15px;margin-top:4px}
+.k1{color:var(--blue)}.k2{color:var(--orange)}
+.fig{position:relative;height:clamp(300px,40vw,420px);background:var(--panel);border:1px solid var(--line);border-radius:10px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:14px var(--sans);fill:var(--mute);paint-order:stroke;stroke:var(--panel);stroke-width:4px}
+svg .big{font:700 16px var(--sans);fill:var(--ink)}
+.cap{color:var(--mute);font-size:14px;margin-top:8px}
+h2{font:700 clamp(24px,3vw,32px)/1.1 var(--head);letter-spacing:-.01em;margin:0 0 14px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+ol.tl{list-style:none;margin:0;padding:0}
+ol.tl li{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+ol.tl .d{font:700 17px var(--head);color:var(--blue);white-space:nowrap}
+ol.tl .s{color:var(--mute);font-size:15px}
+ul.how{margin:0;padding-left:1.1em}
+ul.how li{margin-bottom:10px}
+.warn{background:#2a1a10;border:1px solid #5a3418;border-radius:10px;padding:16px 18px}
+.warn h2{color:var(--orange)}
+.warn li{margin-bottom:8px}
+.src{color:var(--mute);font-size:14px}
+</style>
+</head>
+<body>
+<div class="band"><div class="wrap">
+  <div class="ust"><span>Olan Biten · Kasım 2026 yayını</span><a href="./">← Kasım sayfaları</a></div>
+  <h1>Doğalgazda kademe: hepsi ya da hiç</h1>
+  <p class="lede">Limit <b>1 m³</b> bile aşılırsa o ayın <b>bütün</b> tüketimi pahalı fiyattan faturalanıyor. İstanbul kasım limiti yükseltildi ama sınırın hemen üstündeki hane büyük fark ödüyor.</p>
+  <div class="nums">
+    <div class="num"><div class="v"><span class="k1">17,88</span> → <span class="k2">26,73</span></div><div class="l">TL/m³, Kademe-1 → Kademe-2 (faturada, vergiler dahil)</div></div>
+    <div class="num"><div class="v">101,71 → 136,01</div><div class="l">m³, İstanbul kasım limiti (31 Ekim'de yükseltildi)</div></div>
+    <div class="num"><div class="v k2">~1.230 TL</div><div class="l">136'dan 137 m³'e geçen hanenin fazladan ödediği</div></div>
+  </div>
+  <div class="fig" id="fig"></div>
+  <p class="cap">İstanbul, kasım. Fatura = tüketim × fiyat, faturalı fiyatlarla; sistem kullanım bedeli ve dönem bölünmesi dahil değil.</p>
+</div></div>
+
+<div class="band"><div class="wrap cols">
+  <div>
+    <h2>Nasıl işliyor</h2>
+    <ul class="how">
+      <li><b>Limit:</b> Her il ve her ay için ayrı. EPDK son 5 yılın hane ortalamasını alıyor, limit bunun <b>%75 fazlası</b>.</li>
+      <li><b>Hepsi ya da hiç:</b> Aylık tüketim limiti aşarsa "tüketim miktarının tamamı için" Kademe-2 fiyatı uygulanıyor. Sadece aşan kısım değil.</li>
+      <li><b>Her ay ayrı:</b> Fatura dönemi iki aya yayılıyorsa her ay kendi limitiyle karşılaştırılıyor; aynı faturada iki kademe satırı olabilir.</li>
+      <li><b>Kademe-2 ~%69 pahalı</b> (BOTAŞ toptan: 10,63 TL'ye karşı 18 TL, vergisiz).</li>
+      <li><b>Muaf:</b> İbadethaneler, cemevleri, Kur'an kursları, şehit aileleri ve gaziler. Ekmek üreticileri Kademe-1'de kalıyor.</li>
+      <li><b>Faturadaki "destek" satırı:</b> Bayraktar Ocak'ta "faturanın %45'ini devlet karşılıyor" demişti. Destek tutarının neye göre hesaplandığı ne BOTAŞ esaslarında ne haberlerde açıklanıyor.</li>
+    </ul>
+  </div>
+  <div>
+    <h2>Ne oldu</h2>
+    <ol class="tl">
+      <li><span class="d">30–31 Eki</span><span>"Doğal gazda kademeli tarife dönemi", "BOTAŞ 81 ilin tüketim limitlerini güncelledi". <span class="s">CNN Türk, Bloomberg HT, Dünya</span></span></li>
+      <li><span class="d">15 Kas</span><span>Dünya: "100 metreküpte 900 TL avantaj". Haberin örneği kendi rakamlarıyla çelişiyor (aşağıda). <span class="s">Dünya</span></span></li>
+      <li><span class="d">23 Kas</span><span>Plan ve Bütçe Komisyonu: YENİ Partili Arslan ve Yavuzyılmaz'dan elektrik ve doğalgaz zamlarına tepki; "Kademeli tarife tartışması". <span class="s">ANKA, Dünya</span></span></li>
+      <li><span class="d">27 Kas</span><span>"Emekliler hayat pahalılığından dert yandı: 'Artık doğalgaz yakmıyoruz'". <span class="s">iki kaynakta</span></span></li>
+    </ol>
+  </div>
+</div></div>
+
+<div class="band"><div class="wrap cols">
+  <div>
+    <h2>"100 m³'te 900 TL" haberi neden tutmuyor</h2>
+    <ul class="how">
+      <li>İstanbul'da 100 m³ yakan hane <b>eski limitin de altındaydı</b> (101,71). Onun faturası hiç değişmiyor.</li>
+      <li>Kazanan yalnız <b>eski ve yeni limit arasındaki</b> haneler: 102–136 m³ arası, yaklaşık <b>1.000–1.200 TL</b>.</li>
+      <li>Limitler artırılmasaydı abonelerin en az %40'ının Kademe-2'ye düşeceği söyleniyor. <span class="src">(Anonim sektör kaynağı, resmî rakam değil.)</span></li>
+    </ul>
+  </div>
+  <div class="warn">
+    <h2>Notlar</h2>
+    <ul class="how">
+      <li>1.230 TL ve 1.000–1.200 TL, faturalı fiyatlarla yapılmış hesaplar; resmî rakam değil.</li>
+      <li>Ocak–şubat limitleri henüz açıklanmadı. Kışın en çok yakılan aylar için tablo belli değil.</li>
+    </ul>
+  </div>
+</div></div>
+
+<script>
+{
+const s=document.getElementById('fig');
+const P1=17.88,P2=26.73,OLD=101.71,NEW=136.01,MAX=170;
+const bill=m=>m<=NEW?m*P1:m*P2;
+const fmt=n=>Math.round(n).toLocaleString('tr-TR');
+const draw=()=>{
+  const W=s.clientWidth,H=s.clientHeight,ml=W<520?52:68,mr=W<520?16:28,mt=24,mb=40;
+  const iw=W-ml-mr,ih=H-mt-mb,ymax=4800;
+  const x=m=>ml+m/MAX*iw,y=v=>mt+ih-v/ymax*ih;
+  const tx=W<520?[0,50,100,150]:[0,25,50,75,100,125,150];
+  let g='';
+  [0,1000,2000,3000,4000].forEach(v=>{g+=`<line x1="${ml}" x2="${W-mr}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${ml-8}" y="${y(v)+5}" text-anchor="end">${fmt(v)}</text>`});
+  tx.forEach(m=>{g+=`<text x="${x(m)}" y="${H-14}" text-anchor="middle">${m}</text>`});
+  g+=`<text x="${W-mr}" y="${H-14}" text-anchor="end">m³</text>`;
+  g+=`<line x1="${x(OLD)}" x2="${x(OLD)}" y1="${mt}" y2="${mt+ih}" stroke="var(--mute)" stroke-dasharray="5 5"/>`;
+  g+=`<text x="${x(OLD)-6}" y="${mt+14}" text-anchor="end">eski limit ${OLD.toLocaleString('tr-TR')}</text>`;
+  g+=`<rect x="${x(OLD)}" y="${mt}" width="${x(NEW)-x(OLD)}" height="${ih}" fill="var(--blue)" opacity=".08"/>`;
+  g+=`<line x1="${x(0)}" y1="${y(0)}" x2="${x(NEW)}" y2="${y(bill(NEW))}" stroke="var(--blue)" stroke-width="4"/>`;
+  g+=`<line x1="${x(NEW)}" y1="${y(bill(NEW))}" x2="${x(NEW)}" y2="${y(NEW*P2)}" stroke="var(--orange)" stroke-width="2" stroke-dasharray="3 4"/>`;
+  g+=`<line x1="${x(NEW)}" y1="${y(NEW*P2)}" x2="${x(MAX)}" y2="${y(MAX*P2)}" stroke="var(--orange)" stroke-width="4"/>`;
+  g+=`<circle cx="${x(NEW)}" cy="${y(bill(NEW))}" r="6" fill="var(--blue)"/><circle cx="${x(137)}" cy="${y(137*P2)}" r="6" fill="var(--orange)"/>`;
+  const lx=W<520?x(NEW)-8:x(NEW)+12,anc=W<520?'end':'start';
+  g+=`<text class="big" x="${lx}" y="${y(137*P2)-30}" text-anchor="${anc}">137 m³: ${fmt(137*P2)} TL</text>`;
+  g+=`<text class="big" x="${lx}" y="${y(bill(NEW))+26}" text-anchor="${anc}">136 m³: ${fmt(bill(NEW))} TL</text>`;
+  g+=`<text x="${x(OLD+ (NEW-OLD)/2)}" y="${y(400)}" text-anchor="middle">kazananlar</text>`;
+  s.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="İstanbul kasım doğalgaz faturası, 136 metreküpte uçurum">${g}</svg>`;
+};
+const ro=new ResizeObserver(draw);ro.observe(s);
+}
+</script>
+</body>
+</html>
